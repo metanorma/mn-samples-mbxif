@@ -12,7 +12,7 @@ gem "sassc-embedded"
 gem "relaton", "~> 3.1.1"
 gem "pubid", "~> 2.0" # 2.0.0 released; the git source now carries the 2.1 pre line
 gem "moxml", github: "lutaml/moxml", branch: "main"
-gem "lutaml-model", "0.8.169" # LATEST RELEASE
+gem "lutaml-model", "~> 0.8"
 gem "sqlite3", ">= 1.7"
 
 # metanorma-cli main requires the full flavor zoo; flavors ride git main
