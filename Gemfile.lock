@@ -292,7 +292,7 @@ GIT
 
 GIT
   remote: https://github.com/metanorma/metanorma-taste.git
-  revision: 85d4bfc3c84c16f6b104a541d9ff52d71ae18451
+  revision: 2ebc25c4d45df39634d80449d5c11b0dfd7eab83
   branch: main
   specs:
     metanorma-taste (1.1.27)
