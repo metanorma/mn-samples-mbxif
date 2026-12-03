@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem "metanorma-cli", github: "metanorma/metanorma-cli", branch: "main"
+gem "metanorma-cli"
 
 gem "metanorma-taste", github: "metanorma/metanorma-taste", branch: "main"
 gem "metanorma-ribose", github: "metanorma/metanorma-ribose", branch: "main"
@@ -15,7 +15,7 @@ gem "moxml", github: "lutaml/moxml", branch: "main"
 gem "lutaml-model", "~> 0.8"
 gem "sqlite3", ">= 1.7"
 
-# metanorma-cli main requires the full flavor zoo; flavors ride git main
+# metanorma-cli requires the full flavor zoo; flavors ride git main
 gem "metanorma", github: "metanorma/metanorma", branch: "main"
 gem "metanorma-bipm", github: "metanorma/metanorma-bipm", branch: "main"
 gem "metanorma-cc", github: "metanorma/metanorma-cc", branch: "main"
