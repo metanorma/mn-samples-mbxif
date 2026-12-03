@@ -169,10 +169,10 @@ GIT
 
 GIT
   remote: https://github.com/metanorma/metanorma-itu.git
-  revision: 955a05a086aa956858b8b22f4a510760b2499af5
+  revision: c5187762494f0634f41b832f0529b7860325b337
   branch: main
   specs:
-    metanorma-itu (2.9.9)
+    metanorma-itu (2.9.10)
       isodoc (>= 3.7.21)
       metanorma-iso (>= 3.4.2)
       metanorma-standoc (>= 3.4.2)
@@ -328,17 +328,17 @@ GEM
       fractor (~> 0.1)
       thor (~> 1.3)
     camertron-eprun (2.0.1)
-    canon (0.3.131)
+    canon (0.3.132)
       diff-lcs
       json
       leptris (~> 1.9.458)
-      moxml (~> 0.6.32)
+      moxml (~> 0.6.34)
       paint
       rainbow
       table_tennis
       thor (~> 1.4)
       unicode-name
-      yeptris (~> 0.6.101)
+      yeptris (~> 0.6.104)
     ceradoc (3.0.5)
       lutaml-model (~> 0.8.0)
       thor (~> 1.0)
