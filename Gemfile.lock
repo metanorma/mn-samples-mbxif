@@ -889,7 +889,7 @@ GEM
       thor (~> 1.0)
     metanorma-ribose (2.9.4)
       metanorma-generic (~> 3.5.1)
-    metanorma-standoc (3.5.42)
+    metanorma-standoc (3.5.43)
       addressable (~> 2.8)
       asciidoctor (~> 2.0.0)
       base64
@@ -914,10 +914,10 @@ GEM
       vectory (~> 0.13, >= 0.13.2)
     metanorma-taste (1.1.32)
       lutaml-model (~> 0.8.156)
-    metanorma-un (0.12.26)
+    metanorma-un (0.12.27)
       iso-639
       lutaml-model (~> 0.8.196)
-      metanorma-standoc (~> 3.5.7)
+      metanorma-standoc (~> 3.5.42)
       rhoella (~> 0.1)
       rhoella-cldr (~> 0.1)
       roman-numerals
@@ -1147,7 +1147,7 @@ GEM
       uuidtools
     reline (0.7.0)
       io-console (~> 0.5)
-    rexml (3.4.4)
+    rexml (3.4.5)
     rfcxml (0.4.6)
       lutaml-model (~> 0.8.0)
     rhoella (0.3.0)
