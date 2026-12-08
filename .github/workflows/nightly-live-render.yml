@@ -1,0 +1,65 @@
+name: nightly-live-render
+
+# Renders one document against the LIVE formulas tree (a clean fontist state
+# fetching formulas main) and fails when a face is substituted off its
+# family. The regular suite pins a formula snapshot, so it cannot see the
+# formula repo move under a declared weight; this can (the Nacelle
+# regression of 2026-12-07 rendered body text in a fallback font for a day
+# before anyone looked).
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/nightly-live-render.yml
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Cache Metanorma assets
+        uses: actions-mn/cache@v1
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Install Inkscape
+        uses: metanorma/ci/inkscape-setup-action@main
+
+      - name: Fetch the live formulas tree
+        run: bundle exec fontist update
+
+      - name: Render on a clean fontist state
+        env:
+          FONTIST_PATH: ${{ runner.temp }}/fontist-live
+        run: |
+          mkdir -p "$FONTIST_PATH"
+          cd sources/cae-if/hb-vol2-v1.1
+          bundle exec metanorma compile --agree-to-terms -x pdf -o out document.adoc
+
+      - name: No face substituted off its family
+        run: |
+          if grep -n 'Substituting with "any' sources/cae-if/hb-vol2-v1.1/out/document.pdf.err; then
+            echo "::error::The render substituted a face off its family. The formulas tree moved under a declared weight; check Fontist::Font.weights_for for the declared families."
+            exit 1
+          fi
+
+      - name: Upload render evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-evidence
+          path: sources/cae-if/hb-vol2-v1.1/out/
